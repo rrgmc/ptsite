@@ -21,6 +21,7 @@ use PTSite\App\Http\Resources\PlayerDetailResource;
 use PTSite\App\Http\Resources\PlayerResource;
 use PTSite\App\Models\Player;
 use PTSite\App\Queries\SortByName;
+use PTSite\Domain\Shared\NameOrder;
 
 class PlayerController extends Controller
 {
@@ -40,11 +41,12 @@ class PlayerController extends Controller
             ->when(! $withArchived, fn ($q) => $q->notArchived())
             ->when($withMemo, fn ($q) => $q->whereNotNull('memo')->where('memo', '<>', ''))
             ->when($request->query('status'), fn ($q, $status) => $q->where('status', $status))
-            ->when($request->query('search'), fn ($q, $search) => $q->where(fn ($q) => $q
-                // Without regard to case on every database: PostgreSQL's plain "like" heeds it.
-                ->whereLike('nickname', "%{$search}%")->orWhereLike('name', "%{$search}%")))
             ->when($request->query('updated_since'), fn ($q, $since) => $q->where('updated_at', '>', $since))
             ->get();
+        // Searched here, not in SQL, so it ignores capitals and accents on every database.
+        if (is_string($search = $request->query('search')) && $search !== '') {
+            $players = $players->filter(fn (Player $p) => NameOrder::contains($p->nickname, $search) || NameOrder::contains((string) $p->name, $search));
+        }
 
         return PlayerDetailResource::collection(SortByName::sort($players, fn (Player $p) => $p->nickname, fn (Player $p) => $p->status === PlayerStatus::Active));
     }

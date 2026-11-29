@@ -24,6 +24,15 @@ final class NameOrder
         return strcmp(self::fold($a), self::fold($b)) ?: strcmp($a, $b);
     }
 
+    /**
+     * Whether the name holds the search text, ignoring capitals and accents: "joao" finds "João". In PHP, because
+     * databases search differently (MySQL's collation ignores accents, PostgreSQL heeds them).
+     */
+    public static function contains(string $name, string $search): bool
+    {
+        return str_contains(self::fold($name), self::fold(trim($search)));
+    }
+
     private static function fold(string $name): string
     {
         return mb_strtolower(strtr($name, self::ACCENTS));
