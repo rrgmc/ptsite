@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-11-29
+
+### Fixed
+
+- The test data of the players' search uses only invented names.
+
 ## [2.0.0] - 2026-11-29
 
 A major version: a site on MySQL that relied on the default database must now set `DB_CONNECTION=mysql`, and a
@@ -417,7 +423,8 @@ site that runs the core's `compose.yaml` for MySQL must start it with `--profile
 
 - The night dashboard link on the open night's banner.
 
-[Unreleased]: https://github.com/rrgmc/ptsite/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/rrgmc/ptsite/compare/v2.0.1...HEAD
+[2.0.1]: https://github.com/rrgmc/ptsite/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/rrgmc/ptsite/compare/v1.41.0...v2.0.0
 [1.41.0]: https://github.com/rrgmc/ptsite/compare/v1.40.0...v1.41.0
 [1.40.0]: https://github.com/rrgmc/ptsite/compare/v1.39.0...v1.40.0
