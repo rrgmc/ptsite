@@ -8,7 +8,7 @@
 //   notes for coding assistants, and the backend's .env. It never replaces a file that is already there.
 // - Picks a port offset no other worktree uses and writes it to local/ports.env, so this worktree's servers and
 //   tests do not collide with another one's (see frontend/ports.ts). The main checkout has none, so offset 0.
-// - Gives this worktree its own database on the shared MySQL server: DB_DATABASE=ptsite_<offset> in the .env.
+// - Gives this worktree its own database on the shared database server: DB_DATABASE=ptsite_<offset> in the .env.
 // - Puts this worktree's ports in the .env lines that name a port: SANCTUM_STATEFUL_DOMAINS and APP_URL.
 
 require __DIR__.'/lib.php';
@@ -55,7 +55,7 @@ if ($offset === null) {
 }
 printf("Port offset %d: Laravel on :%d, Vite on :%d\n", $offset, 8000 + $offset, 5173 + $offset);
 
-// The MySQL server is shared (compose.yaml), so the copied .env still names the main checkout's database.
+// The database server is shared (compose.yaml), so the copied .env still names the main checkout's database.
 $env = @file_get_contents(root(ENV_FILE));
 if ($env !== false && preg_match('/^DB_DATABASE=(\w+)\r?$/m', $env, $match)) {
     $database = MAIN_DATABASE."_$offset";
@@ -64,7 +64,7 @@ if ($env !== false && preg_match('/^DB_DATABASE=(\w+)\r?$/m', $env, $match)) {
     }
     printf("Database %s\n", $match[1] === MAIN_DATABASE ? $database : $match[1].' (kept)');
 } else {
-    echo 'No DB_DATABASE line in '.ENV_FILE.": set the MySQL settings there, see backend/.env.example\n";
+    echo 'No DB_DATABASE line in '.ENV_FILE.": set the database settings there, see backend/.env.example\n";
 }
 
 // The copied .env trusts the main checkout's Vite port. Without this worktree's port, logging in through its

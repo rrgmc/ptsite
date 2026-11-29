@@ -1,6 +1,6 @@
 # 13. MySQL 5.7 in development, tests and CI
 
-- Status: Proposed; its MySQL version (5.7) is replaced by [0024](0024-mysql-8.4.md)
+- Status: Proposed; its MySQL version (5.7) is replaced by [0024](0024-mysql-8.4.md), and MySQL as the development database by [0025](0025-postgresql-by-default.md)
 - Date: 2026-10-03
 
 ## Context

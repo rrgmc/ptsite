@@ -31,6 +31,20 @@ it('lists active players first, then inactive, and hides archived ones', functio
         ->assertJsonPath('data.*.nickname', ['Breno', 'Ana']);
 });
 
+it('finds players by part of the nickname or the name, ignoring capitals and accents, on every database', function () {
+    Sanctum::actingAs(User::factory()->create());
+    Player::factory()->create(['nickname' => 'Ana', 'name' => 'Ana Souza']);
+    Player::factory()->create(['nickname' => 'Breno', 'name' => 'Breno SOUZA']);
+    Player::factory()->create(['nickname' => 'Dudu', 'name' => 'Eduardo Lima']);
+    Player::factory()->create(['nickname' => 'Joãozinho', 'name' => 'João Simões']);
+
+    $this->getJson('/api/v1/players?search=ana')->assertOk()->assertJsonPath('data.*.nickname', ['Ana']);
+    $this->getJson('/api/v1/players?search=souza')->assertOk()->assertJsonPath('data.*.nickname', ['Ana', 'Breno']);
+    $this->getJson('/api/v1/players?search=DUD')->assertOk()->assertJsonPath('data.*.nickname', ['Dudu']);
+    $this->getJson('/api/v1/players?search=joao')->assertOk()->assertJsonPath('data.*.nickname', ['Joãozinho']);
+    $this->getJson('/api/v1/players?search=SIMOES')->assertOk()->assertJsonPath('data.*.nickname', ['Joãozinho']);
+});
+
 it('shows archived players only to admins who ask for them', function () {
     Player::factory()->archived()->create(['nickname' => 'Dudu']);
 

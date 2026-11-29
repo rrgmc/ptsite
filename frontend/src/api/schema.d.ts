@@ -3804,8 +3804,8 @@ export interface operations {
             query?: {
                 with_memo?: boolean;
                 status?: string;
-                search?: string;
                 updated_since?: string;
+                search?: string;
             };
             header?: never;
             path?: never;

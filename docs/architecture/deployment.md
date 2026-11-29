@@ -96,7 +96,7 @@ are never reachable from the web.
 | App folder | `~/liga-app`: the whole package and the server's `.env`. The name must end in `-app` (or match `DEPLOY_APP_DIR_PATTERN`) |
 | Document root | `~/public_html`: the contents of `public/`, with a generated `index.php` |
 | PHP | 8.3 or newer, set for the domain with cPanel MultiPHP |
-| Database | MySQL with `utf8mb4`, made in cPanel. The tests run on 8.4; older versions are not tested |
+| Database | MySQL with `utf8mb4`, made in cPanel. The tests run on 8.4; older versions are not tested. PostgreSQL, the core's default, is for a site on a server of its own ([databases.md](databases.md)) |
 
 - `/` redirects to `/app/`. Laravel serves `public/app/index.html` for every `/app/*` URL, so links such as
   `/app/nights/42` work when opened directly; built assets are served as static files.
@@ -119,7 +119,7 @@ Production values to set:
 | `APP_ENV`, `APP_DEBUG` | `production`, `false` |
 | `APP_KEY` | A new key (`php artisan key:generate --show`) |
 | `APP_URL` | The site's address, such as `https://example.com`. The password link is built from it |
-| `DB_*` | The MySQL settings from cPanel (`DB_HOST=localhost`) |
+| `DB_*` | `DB_CONNECTION=mysql` (the core's default is PostgreSQL), and the MySQL settings from cPanel (`DB_HOST=localhost`) |
 | `SESSION_SECURE_COOKIE` | `true`, because the site must be used over HTTPS |
 | `LOG_LEVEL` | `warning` |
 | `PTSITE_TAGLINE`, `PTSITE_HOLIDAY_PRESET` | The league's settings (`backend/config/ptsite.php`). The holiday preset fills the holiday table of a new database; see [season-planner.md](../specs/season-planner.md) |

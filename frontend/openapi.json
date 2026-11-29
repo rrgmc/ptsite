@@ -2766,14 +2766,14 @@
                         }
                     },
                     {
-                        "name": "search",
+                        "name": "updated_since",
                         "in": "query",
                         "schema": {
                             "type": "string"
                         }
                     },
                     {
-                        "name": "updated_since",
+                        "name": "search",
                         "in": "query",
                         "schema": {
                             "type": "string"

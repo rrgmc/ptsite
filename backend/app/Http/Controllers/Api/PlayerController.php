@@ -40,10 +40,10 @@ class PlayerController extends Controller
             ->when(! $withArchived, fn ($q) => $q->notArchived())
             ->when($withMemo, fn ($q) => $q->whereNotNull('memo')->where('memo', '<>', ''))
             ->when($request->query('status'), fn ($q, $status) => $q->where('status', $status))
-            ->when($request->query('search'), fn ($q, $search) => $q->where(fn ($q) => $q
-                ->where('nickname', 'like', "%{$search}%")->orWhere('name', 'like', "%{$search}%")))
             ->when($request->query('updated_since'), fn ($q, $since) => $q->where('updated_at', '>', $since))
             ->get();
+        // Searched here, not in SQL, so it ignores capitals and accents on every database.
+        $players = $players->when($request->query('search'), fn ($players, $search) => SortByName::search($players, fn (Player $p) => [$p->nickname, $p->name], (string) $search));
 
         return PlayerDetailResource::collection(SortByName::sort($players, fn (Player $p) => $p->nickname, fn (Player $p) => $p->status === PlayerStatus::Active));
     }
@@ -95,7 +95,7 @@ class PlayerController extends Controller
         $image = $player->images()->where('kind', $kind)->first();
         abort_if($image === null, 404);
 
-        return response($image->image, 200, [
+        return response((string) $image->image, 200, [
             'Content-Type' => $image->mime_type,
             'Cache-Control' => 'private, max-age=31536000, immutable',
         ]);

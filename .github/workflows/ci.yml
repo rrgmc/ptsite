@@ -22,35 +22,51 @@ concurrency:
 
 jobs:
   backend:
-    name: Backend (Pint, Pest, API spec)
+    # Both databases a site may use: PostgreSQL, the default (docs/decisions/0025-postgresql-by-default.md), and
+    # MySQL 8.4 (0024-mysql-8.4.md). The checks that do not depend on the database (images, style, the API spec)
+    # run once, with PostgreSQL.
+    name: Backend on ${{ matrix.database }} (Pint, Pest, API spec)
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [pgsql, mysql]
     defaults:
       run:
         working-directory: backend
     steps:
       - uses: actions/checkout@v7
-      # MySQL 8.4 from compose.yaml, the server development uses, with its data in memory. Not a service
-      # container: those cannot take the server's options (character set, collation).
-      - name: Start MySQL
-        run: docker compose up --detach --wait mysql
+      # The servers of compose.yaml, the ones development uses, with their data in memory. Not service
+      # containers: those cannot take the server's options (character set, collation). The MySQL run starts
+      # PostgreSQL too, as the target of the tests of ptsite:copy-to-pgsql.
+      - name: Start the databases
+        run: docker compose --profile mysql up --detach --wait ${{ matrix.database == 'mysql' && 'mysql postgres' || 'postgres' }}
         working-directory: .
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.3'
-          extensions: pdo_mysql, mbstring, intl, gd, exif
+          extensions: pdo_mysql, pdo_pgsql, mbstring, intl, gd, exif
           coverage: none
       - run: composer install --no-interaction --prefer-dist --no-progress
       - run: cp .env.example .env && php artisan key:generate
+      - name: Use MySQL
+        if: matrix.database == 'mysql'
+        run: printf 'DB_CONNECTION=mysql\nDB_PORT=3306\nDB_USERNAME=root\nDB_PASSWORD=root\n' >> "$GITHUB_ENV"
       # Without a list of words this refuses only an image nobody listed. A site runs it with its own names.
       - name: No unlisted image (deploy/check-forbidden.php)
+        if: matrix.database == 'pgsql'
         run: php deploy/check-forbidden.php
         working-directory: .
       - name: Code style
+        if: matrix.database == 'pgsql'
         run: vendor/bin/pint --test
       - name: Tests (domain, architecture, API)
         run: vendor/bin/pest
+        env:
+          PTSITE_TEST_PGSQL_URL: ${{ matrix.database == 'mysql' && 'pgsql://postgres:postgres@127.0.0.1:5432' || '' }}
       - name: OpenAPI spec is up to date
+        if: matrix.database == 'pgsql'
         run: |
           php artisan ptsite:prepare-database && php artisan migrate --force -q
           php artisan scramble:export --path=../frontend/openapi.json
@@ -65,15 +81,14 @@ jobs:
         working-directory: examples/site/backend
     steps:
       - uses: actions/checkout@v7
-      # MySQL 8.4 from compose.yaml, the server development uses, with its data in memory. Not a service
-      # container: those cannot take the server's options (character set, collation).
-      - name: Start MySQL
-        run: docker compose up --detach --wait mysql
+      # PostgreSQL from compose.yaml, the server development uses, with its data in memory.
+      - name: Start PostgreSQL
+        run: docker compose up --detach --wait postgres
         working-directory: .
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.3'
-          extensions: pdo_mysql, mbstring, intl, gd, exif
+          extensions: pdo_pgsql, mbstring, intl, gd, exif
           coverage: none
       - uses: actions/setup-node@v7
         with:
@@ -173,15 +188,14 @@ jobs:
         shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7
-      # MySQL 8.4 from compose.yaml, the server development uses, with its data in memory. Not a service
-      # container: those cannot take the server's options (character set, collation).
-      - name: Start MySQL
-        run: docker compose up --detach --wait mysql
+      # PostgreSQL from compose.yaml, the server development uses, with its data in memory.
+      - name: Start PostgreSQL
+        run: docker compose up --detach --wait postgres
         working-directory: .
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.3'
-          extensions: pdo_mysql, mbstring, intl, gd, exif
+          extensions: pdo_pgsql, mbstring, intl, gd, exif
           coverage: none
       - uses: actions/setup-node@v7
         with:

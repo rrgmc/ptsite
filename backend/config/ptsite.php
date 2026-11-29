@@ -29,7 +29,7 @@ return [
     'tagline' => $site['tagline'] ?? env('PTSITE_TAGLINE', ''),
 
     'database' => [
-        // The name of the MySQL database.
+        // The name of the database, on PostgreSQL or MySQL.
         'name' => env('DB_DATABASE', 'ptsite'),
 
         // Added to the name. It gives the tests databases of their own next to the development one: "_test"

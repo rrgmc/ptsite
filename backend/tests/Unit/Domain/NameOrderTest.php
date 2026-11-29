@@ -13,6 +13,14 @@ it('sorts names ignoring capitals and accents, as in the spec example', function
     expect($names)->toBe(['breno', 'Carlão', 'Élio', 'Zé']);
 });
 
+it('finds a name by part of it, ignoring capitals and accents on either side', function () {
+    expect(NameOrder::contains('João Simões', 'joao'))->toBeTrue()
+        ->and(NameOrder::contains('Joao Simoes', 'SIMÕES'))->toBeTrue()
+        ->and(NameOrder::contains('Carlão', ' lão '))->toBeTrue()
+        ->and(NameOrder::contains('Carlão', 'lao'))->toBeTrue()
+        ->and(NameOrder::contains('Breno', 'joao'))->toBeFalse();
+});
+
 it('keeps a fixed order for names that differ only in capitals or accents', function () {
     $names = ['dudu', 'Dudú', 'Dudu'];
     usort($names, NameOrder::compare(...));

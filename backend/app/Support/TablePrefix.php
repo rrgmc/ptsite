@@ -12,7 +12,8 @@ final class TablePrefix
 {
     /**
      * A prefix is a letter, up to six more letters or digits, and an underscore: "liga_". It is this short
-     * because MySQL allows 64 characters for the name of a key, and the longest key name here has 56.
+     * because MySQL allows 64 characters for the name of a key (PostgreSQL 63), and the longest key name here
+     * has 56.
      */
     private const PATTERN = '/^[a-z][a-z0-9]{0,6}_$/';
 

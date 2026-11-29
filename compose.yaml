@@ -1,10 +1,12 @@
 # The development services. Start them with `task db:up`.
 #
-# MySQL 8.4 is the development and test database. CI starts this same service, so both use one version and one
-# server setup (docs/decisions/0024-mysql-8.4.md). Mailpit catches outgoing mail.
+# PostgreSQL 18 is the development and test database (docs/decisions/0025-postgresql-by-default.md). MySQL 8.4,
+# which a site may use instead (docs/decisions/0024-mysql-8.4.md), starts only with the profile "mysql"
+# (`task db:start:mysql`). CI starts these same services, so both use one version and one server setup. Mailpit
+# catches outgoing mail.
 #
-# The project name is fixed, so every checkout and git worktree uses this one server. Each of them has its own
-# databases in it (see DB_DATABASE in backend/.env.example).
+# The project name is fixed, so every checkout and git worktree uses these servers. Each of them has its own
+# databases in them (see DB_DATABASE in backend/.env.example).
 #
 # The data is kept in memory (tmpfs), not on disk: seeding and the tests are many times faster, most of all on a
 # slow disk under Docker Desktop. It is lost when the container stops. `task db:up` creates and seeds the
@@ -12,8 +14,28 @@
 name: ptsite
 
 services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - '127.0.0.1:${PTSITE_PGSQL_PORT:-5432}:5432'
+    tmpfs:
+      # The whole folder: from version 18 the data is in a subfolder named after the version.
+      - /var/lib/postgresql:rw,size=2g
+    healthcheck:
+      # Over TCP: the socket also answers while the image is still setting up, before the real server starts.
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres']
+      interval: 2s
+      timeout: 5s
+      retries: 60
+    restart: unless-stopped
+
+  # The other database. Started only on request: `docker compose --profile mysql up --detach --wait`.
   mysql:
     image: mysql:8.4
+    profiles: [mysql]
     command:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci
@@ -33,7 +55,7 @@ services:
     restart: unless-stopped
 
   # Catches the mail the site sends in development (the password link), so that nothing reaches a real mailbox.
-  # Read it at http://127.0.0.1:8025. The tests do not use it. Like MySQL, it is shared by every checkout.
+  # Read it at http://127.0.0.1:8025. The tests do not use it. Like the databases, it is shared by every checkout.
   mailpit:
     image: axllent/mailpit
     ports:

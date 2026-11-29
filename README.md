@@ -53,10 +53,12 @@ inicial", then "Instalar". Details: `docs/architecture/frontend.md` ("Installing
 
 ## Running it locally
 
-Requirements: PHP 8.3+ with `pdo_mysql`, `gd` and `exif`, Composer, Node.js 24, and Docker for the MySQL server.
+Requirements: PHP 8.3+ with `pdo_pgsql`, `gd` and `exif`, Composer, Node.js 24, and Docker for the database
+server. A site may run on MySQL instead; `task test:backend:mysql` runs the backend tests on it (PHP then needs
+`pdo_mysql`). See [docs/architecture/databases.md](docs/architecture/databases.md).
 
 ```sh
-# The database: MySQL 8.4 in Docker, on 127.0.0.1:3306
+# The database: PostgreSQL 18 in Docker, on 127.0.0.1:5432
 docker compose up --detach --wait
 
 # Backend, with the demo league and three development logins
@@ -77,7 +79,7 @@ npm run dev                          # http://localhost:5173/app/ (calls the bac
 Log in with `dev-admin`, `dev-keeper` (results keeper) or `dev-player`, password `password`. These logins exist
 only in development.
 
-The MySQL server keeps its data in memory, so the database is lost when its container stops. `task db:up` (or
+The database server keeps its data in memory, so the database is lost when its container stops. `task db:up` (or
 the two `php artisan` lines above, with `migrate --seed`) makes it again. See
 [Development database](docs/architecture/overview.md#development-database).
 

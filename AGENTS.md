@@ -88,12 +88,16 @@ Do not re-argue a Proposed decision without a new reason. To change one, write a
 - `php artisan migrate:fresh --seed` in `backend/` seeds the demo league (`DemoLeagueSeeder`: invented seasons,
   players and places) and creates the development logins `dev-admin`, `dev-keeper` and `dev-player` (password
   `password`). The default database is `ptsite`, `ptsite_<offset>` in a worktree and `ptsite_test` in the tests.
-- **The database is MySQL 8.4** in development, tests and CI (`docs/decisions/0024-mysql-8.4.md`). It runs in Docker
-  (`compose.yaml`, project `ptsite`), one server for every checkout, with its data in memory: it is lost when the
-  container stops. The same file runs Mailpit, which catches the mail sent in development
-  (http://127.0.0.1:8025). `task db:up` starts it and seeds the development database again; `task dev` and the
-  test tasks start it themselves. The tests use databases of their own. Details:
-  `docs/architecture/overview.md` ("Development database").
+- **The database is PostgreSQL 18** by default, in development and tests too
+  (`docs/decisions/0025-postgresql-by-default.md`). It runs in Docker (`compose.yaml`, project `ptsite`), one
+  server for every checkout, with its data in memory: it is lost when the container stops. The same file runs
+  Mailpit, which catches the mail sent in development (http://127.0.0.1:8025). `task db:up` starts it and seeds
+  the development database again; `task dev` and the test tasks start it themselves. The tests use databases of
+  their own. Details: `docs/architecture/overview.md` ("Development database").
+- **A site may use MySQL 8.4 instead** (`DB_CONNECTION=mysql`), and CI runs the Pest suite on both. Backend code
+  must work on both: compare text that ignores capitals and accents in PHP (`NameOrder`), give binary columns
+  `BinaryCast`, and run `task test:backend:mysql` when a change touches queries or migrations.
+  `php artisan ptsite:copy-to-pgsql` moves a site's data from MySQL. Details: `docs/architecture/databases.md`.
 
 ## Docs layout
 
