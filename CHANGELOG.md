@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.0.2] - 2026-11-29
+
+### Fixed
+
+- On PostgreSQL, an API path with text where a model id goes (`/api/v1/seasons/standings`) answers 404 again
+  instead of failing with a 500.
+
 ## [2.0.1] - 2026-11-29
 
 ### Fixed
@@ -423,7 +430,8 @@ site that runs the core's `compose.yaml` for MySQL must start it with `--profile
 
 - The night dashboard link on the open night's banner.
 
-[Unreleased]: https://github.com/rrgmc/ptsite/compare/v2.0.1...HEAD
+[Unreleased]: https://github.com/rrgmc/ptsite/compare/v2.0.2...HEAD
+[2.0.2]: https://github.com/rrgmc/ptsite/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/rrgmc/ptsite/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/rrgmc/ptsite/compare/v1.41.0...v2.0.0
 [1.41.0]: https://github.com/rrgmc/ptsite/compare/v1.40.0...v1.41.0
