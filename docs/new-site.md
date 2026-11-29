@@ -99,7 +99,8 @@ stops with a plain message when a setting is wrong, for example a main color too
 
 ## 4. Run it
 
-MySQL must be running. The core's `compose.yaml` has one for development: `docker compose -f core/compose.yaml
+The database must be running: PostgreSQL by default, or MySQL with `DB_CONNECTION=mysql`. The core's `compose.yaml`
+has both for development (MySQL with `--profile mysql`): `docker compose -f core/compose.yaml
 up --detach --wait`.
 
 ```

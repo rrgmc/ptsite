@@ -1,11 +1,11 @@
-# PostgreSQL
+# Databases
 
-A site uses MySQL unless it chooses PostgreSQL. Both are tested in CI. The reasons are in
-[0025](../decisions/0025-postgresql-as-a-second-database.md).
+A site uses PostgreSQL unless it sets `DB_CONNECTION=mysql`. Both are tested in CI. The reasons are in
+[0025](../decisions/0025-postgresql-by-default.md); the MySQL version in [0024](../decisions/0024-mysql-8.4.md).
 
-## Running a site on PostgreSQL
+## Settings
 
-PHP needs the `pdo_pgsql` extension. In the site's backend `.env`:
+In the site's backend `.env`, for PostgreSQL (PHP needs `pdo_pgsql`):
 
 ```dotenv
 DB_CONNECTION=pgsql
@@ -17,26 +17,32 @@ DB_PASSWORD=…
 DB_TABLE_PREFIX=
 ```
 
-`DB_DATABASE`, its suffix and `DB_TABLE_PREFIX` work as on MySQL. The database must exist and use the `UTF8`
-encoding. On a development machine, `php artisan ptsite:prepare-database` makes it.
+For MySQL (PHP needs `pdo_mysql`): `DB_CONNECTION=mysql` and `DB_PORT=3306`, with the server's user. A site on a
+shared host uses MySQL, from cPanel ([deployment.md](deployment.md)).
+
+`DB_DATABASE`, its suffix and `DB_TABLE_PREFIX` work the same on both. A PostgreSQL database must use the `UTF8`
+encoding, a MySQL one `utf8mb4`. On a development machine, `php artisan ptsite:prepare-database` makes it.
 
 ## Development and tests
 
-`compose.yaml` has a PostgreSQL 18 server in the profile `pgsql`, with its data in memory like MySQL's, on
-`127.0.0.1:5432` (`PTSITE_PGSQL_PORT`), user `postgres`, password `postgres`.
+`compose.yaml` runs PostgreSQL 18 on `127.0.0.1:5432` (`PTSITE_PGSQL_PORT`), user `postgres`, password
+`postgres`. MySQL 8.4 is in the profile `mysql`, on `127.0.0.1:3306` (`PTSITE_DB_PORT`), user `root`, password
+`root`. Both keep their data in memory ([overview.md](overview.md), "Development database").
 
-- `task db:start:pgsql` starts it next to MySQL.
-- `task test:backend:pgsql` runs the Pest suite on it.
-- The tests of `ptsite:copy-to-pgsql` run in the MySQL suite when `PTSITE_TEST_PGSQL_URL` names a PostgreSQL
-  server, such as `pgsql://postgres:postgres@127.0.0.1:5432`. CI sets it.
+- `task db:start` starts PostgreSQL, and MySQL too when `backend/.env` says `DB_CONNECTION=mysql`.
+- `task test:backend` runs the Pest suite on the database of `backend/.env`.
+- `task test:backend:mysql` runs it on MySQL, with the tests of `ptsite:copy-to-pgsql`. Those need both servers,
+  so they run only when the tests are on MySQL and `PTSITE_TEST_PGSQL_URL` names a PostgreSQL server, such as
+  `pgsql://postgres:postgres@127.0.0.1:5432`. The task and CI set it.
 
 Code that must behave the same on both:
 
-- Search text with `whereLike` (it ignores case on both), not `where(…, 'like', …)`.
+- Compare text that ignores capitals and accents in PHP with `NameOrder` (`contains`, `compare`), not in SQL:
+  MySQL's collation ignores both, PostgreSQL heeds both.
 - Give a binary column the cast `BinaryCast`.
 - In a migration, ask `Schema::getConnection()->getDriverName()` where the two need different column types.
 - Do not count on column positions: `->after()` does nothing on PostgreSQL.
-- Sort lists of names in PHP (`NameOrder`), as already done for MySQL.
+- Keep key names within 63 characters, PostgreSQL's limit (`TablePrefix`).
 
 ## Moving a site from MySQL to PostgreSQL
 

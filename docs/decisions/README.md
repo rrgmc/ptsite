@@ -49,7 +49,7 @@ Each option with the reason it lost.
 | [0008](0008-accounts-and-roles.md) | One login, three roles, admin in the same app | Proposed |
 | [0009](0009-audit-log.md) | Audit log of admin changes | Proposed |
 | [0010](0010-docs-and-specs-process.md) | Docs layout and specs process | Proposed |
-| [0013](0013-mysql-everywhere.md) | MySQL 5.7 in development, tests and CI | Proposed; its MySQL version is replaced by 0024 |
+| [0013](0013-mysql-everywhere.md) | MySQL 5.7 in development, tests and CI | Proposed; its MySQL version is replaced by 0024, MySQL as the development database by 0025 |
 | [0015](0015-chart-library.md) | Recharts for charts, loaded only with the statistics | Proposed; its five-color limit is replaced by 0020 |
 | [0016](0016-server-side-player-photos.md) | Player photos are cut and resized on the server | Proposed |
 | [0017](0017-email-for-password-reset.md) | Email for the password reset, through the host's mailbox | Proposed |
@@ -58,8 +58,8 @@ Each option with the reason it lost.
 | [0021](0021-feature-flags.md) | A site turns features off in its `site.json` | Proposed |
 | [0022](0022-polling-for-the-night-dashboard.md) | The night dashboard refreshes by asking again every 10 seconds | Proposed |
 | [0023](0023-ten-chart-colors.md) | Ten chart colors, for line charts of ten players | Proposed |
-| [0024](0024-mysql-8.4.md) | MySQL 8.4 in development, tests and CI | Proposed |
-| [0025](0025-postgresql-as-a-second-database.md) | PostgreSQL as a second database, with a copy from MySQL | Proposed |
+| [0024](0024-mysql-8.4.md) | MySQL 8.4 in development, tests and CI | Proposed; MySQL as the development database is replaced by 0025 |
+| [0025](0025-postgresql-by-default.md) | PostgreSQL by default, MySQL still supported, with a copy from MySQL | Proposed |
 
 ## Not yet decided
 

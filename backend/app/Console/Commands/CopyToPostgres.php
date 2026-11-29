@@ -10,7 +10,7 @@ use RuntimeException;
 
 /**
  * Moves a site from MySQL to PostgreSQL: run it with the site's MySQL settings in .env, then switch .env to the
- * PostgreSQL database. The steps are in docs/architecture/postgresql.md.
+ * PostgreSQL database. The steps are in docs/architecture/databases.md.
  */
 class CopyToPostgres extends Command
 {

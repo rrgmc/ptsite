@@ -1,5 +1,5 @@
-// Starts Laravel for one end-to-end test server: a fresh MySQL database with the development seed and the test
-// seasons (backend/database/seeders/EndToEndSeeder.php), then PHP's built-in server. MySQL must be running
+// Starts Laravel for one end-to-end test server: a fresh database (PostgreSQL, or MySQL) with the development seed
+// and the test seasons (backend/database/seeders/EndToEndSeeder.php), then PHP's built-in server. The database must be running
 // (`task db:up`). Written in Node rather than as a shell line so it runs the same on Linux, macOS and Windows.
 // Run from backend/ (the Playwright configs set cwd); the extra environment comes from the config's `env`.
 //
@@ -28,7 +28,7 @@ const { values: args } = parseArgs({
 // The server's own database: the development one's name plus this suffix (backend/config/database.php).
 const env = { ...process.env, DB_DATABASE_SUFFIX: `_${args.database}` }
 
-// Create the database if the MySQL server lacks it, then the development seed (the demo league and the dev
+// Create the database if the server lacks it, then the development seed (the demo league and the dev
 // logins), then the seasons the tests change.
 for (const artisan of [
   ['ptsite:prepare-database'],

@@ -1,7 +1,7 @@
 <?php
 
 /*
- * ptsite:copy-to-pgsql, which moves a site from MySQL to PostgreSQL (docs/architecture/postgresql.md).
+ * ptsite:copy-to-pgsql, which moves a site from MySQL to PostgreSQL (docs/architecture/databases.md).
  *
  * It needs both databases: MySQL is the tests' own, and PTSITE_TEST_PGSQL_URL names a PostgreSQL server
  * (pgsql://user:password@host:5432). CI sets it in the MySQL run of the backend tests. Without it, these are skipped.

@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Artisan;
 use RuntimeException;
 
 /**
- * Copies a site's whole database from MySQL to an empty PostgreSQL database (docs/architecture/postgresql.md).
+ * Copies a site's whole database from MySQL to an empty PostgreSQL database (docs/architecture/databases.md).
  *
  * The target gets its tables from the same migrations as the source, so both have the same schema; then every row
  * is copied, table by table, parents before the tables that point to them. Booleans and binary columns are turned

@@ -10,12 +10,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- A site may use PostgreSQL instead of MySQL (`DB_CONNECTION=pgsql`). CI runs the backend tests on both, and
+- PostgreSQL support. CI runs the backend tests on PostgreSQL and MySQL, and
   `php artisan ptsite:copy-to-pgsql` moves a site's data from MySQL to an empty PostgreSQL database, in one
-  transaction, checking the row counts ([docs/architecture/postgresql.md](docs/architecture/postgresql.md),
-  [docs/decisions/0025-postgresql-as-a-second-database.md](docs/decisions/0025-postgresql-as-a-second-database.md)).
+  transaction, checking the row counts ([docs/architecture/databases.md](docs/architecture/databases.md),
+  [docs/decisions/0025-postgresql-by-default.md](docs/decisions/0025-postgresql-by-default.md)).
 
 ### Changed
+
+- **PostgreSQL is the default database.** `config/database.php`, `backend/.env.example`, the example site,
+  development and the end-to-end tests use PostgreSQL 18; MySQL starts only with the compose profile `mysql`.
+  A site that runs on MySQL and does not set `DB_CONNECTION` must now set `DB_CONNECTION=mysql`. A checkout whose
+  `backend/.env` says `mysql` keeps working on MySQL; to move it, copy the database settings from
+  `backend/.env.example`.
 
 - Development, the tests and CI use MySQL 8.4 instead of 5.7, with the server set to `utf8mb4` and
   `utf8mb4_unicode_ci`. CI starts MySQL from `compose.yaml`, like development. MySQL 5.7 is no longer tested

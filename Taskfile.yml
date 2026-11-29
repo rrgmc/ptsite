@@ -1,7 +1,7 @@
 # Common commands, run with go-task (https://taskfile.dev): `task --list` shows them.
 #
 # The tasks run from PowerShell, Git Bash and Linux alike. So they call only php, composer, npm, npx, git, gh
-# and docker (which also runs the MySQL server), never Unix tools such as cp, rm or zip. File work is done in the PHP scripts in deploy/.
+# and docker (which also runs the database servers), never Unix tools such as cp, rm or zip. File work is done in the PHP scripts in deploy/.
 # Exceptions are marked "needs Git Bash on Windows".
 version: '3'
 
@@ -16,6 +16,10 @@ vars:
   BACKEND_PORT: '{{add 8000 (.PORT_OFFSET | default 0)}}'
   VITE_PORT: '{{add 5173 (.PORT_OFFSET | default 0)}}'
   STORYBOOK_PORT: '{{add 6006 (.PORT_OFFSET | default 0)}}'
+  # The database backend/.env uses: pgsql (the default) or mysql. `db:start` starts MySQL only for mysql.
+  BACKEND_DB:
+    sh: |
+      php -r 'echo preg_match("/^DB_CONNECTION=(\w+)/m", (string) @file_get_contents("backend/.env"), $m) ? $m[1] : "pgsql";'
 
 tasks:
   default:
@@ -67,15 +71,20 @@ tasks:
       - php deploy/worktree-init.php
       - task: setup
 
-  # --- Database (MySQL in Docker, see compose.yaml) ---
+  # --- Database (PostgreSQL, or MySQL, in Docker, see compose.yaml) ---
 
   db:start:
-    desc: Start the MySQL server and Mailpit, and wait until they answer (Docker must be running)
+    desc: Start PostgreSQL and Mailpit, and MySQL too when backend/.env uses it, and wait until they answer (Docker must be running)
     cmds:
-      - docker compose up --detach --wait
+      - docker compose {{if eq .BACKEND_DB "mysql"}}--profile mysql {{end}}up --detach --wait
+
+  db:start:mysql:
+    desc: Start the MySQL server too (profile mysql of compose.yaml), for a site on MySQL and its tests
+    cmds:
+      - docker compose --profile mysql up --detach --wait
 
   db:up:
-    desc: Start MySQL and make sure the development database is there, seeding it when it is empty
+    desc: Start the database and make sure the development database is there, seeding it when it is empty
     dir: backend
     deps: [db:start]
     cmds:
@@ -91,14 +100,9 @@ tasks:
       - php artisan migrate:fresh --seed
 
   db:stop:
-    desc: Stop the MySQL server and Mailpit; every database and message in them is lost
+    desc: Stop the database servers and Mailpit; every database and message in them is lost
     cmds:
-      - docker compose --profile pgsql down
-
-  db:start:pgsql:
-    desc: Start the PostgreSQL server too (profile pgsql of compose.yaml), for a site on PostgreSQL and its tests
-    cmds:
-      - docker compose --profile pgsql up --detach --wait
+      - docker compose --profile mysql down
 
   # --- Run ---
 
@@ -165,22 +169,23 @@ tasks:
       - task: test:frontend
 
   test:backend:
-    desc: 'Run Pest. Arguments go after --, for example: task test:backend -- --filter=Standings'
+    desc: 'Run Pest on the database of backend/.env. Arguments go after --, for example: task test:backend -- --filter=Standings'
     dir: backend
     deps: [db:start]
     cmds:
       # The extra memory is for the output of a failed test with a large response.
       - php -d memory_limit=1G vendor/bin/pest {{.CLI_ARGS}}
 
-  test:backend:pgsql:
-    desc: 'Run Pest on PostgreSQL instead of MySQL (PHP needs pdo_pgsql). Arguments go after --'
+  test:backend:mysql:
+    desc: 'Run Pest on MySQL, with the tests of ptsite:copy-to-pgsql (PHP needs pdo_mysql). Arguments go after --'
     dir: backend
-    deps: [db:start:pgsql]
+    deps: [db:start:mysql]
     env:
-      DB_CONNECTION: pgsql
-      DB_PORT: '{{.PTSITE_PGSQL_PORT | default 5432}}'
-      DB_USERNAME: postgres
-      DB_PASSWORD: postgres
+      DB_CONNECTION: mysql
+      DB_PORT: '{{.PTSITE_DB_PORT | default 3306}}'
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      PTSITE_TEST_PGSQL_URL: 'pgsql://postgres:postgres@127.0.0.1:{{.PTSITE_PGSQL_PORT | default 5432}}'
     cmds:
       - php -d memory_limit=1G vendor/bin/pest {{.CLI_ARGS}}
 
