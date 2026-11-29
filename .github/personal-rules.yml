@@ -1,0 +1,10 @@
+# personal-rules record: what this repository uses from the personal-rules plugin.
+version: 0.5.1
+stage: established
+language: none
+features: [ci, release]
+release-environment: ''
+# Both workflows are the repository's own (docs/architecture/deployment.md, "Build (CI)"; RELEASE.md).
+custom: [ci, release]
+ci-check: Checks passed
+components: []
