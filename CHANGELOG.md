@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-11-29
+
+A major version: a site on MySQL that relied on the default database must now set `DB_CONNECTION=mysql`, and a
+site that runs the core's `compose.yaml` for MySQL must start it with `--profile mysql`.
+
 ### Added
 
 - PostgreSQL support. CI runs the backend tests on PostgreSQL and MySQL, and
@@ -22,11 +27,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   A site that runs on MySQL and does not set `DB_CONNECTION` must now set `DB_CONNECTION=mysql`. A checkout whose
   `backend/.env` says `mysql` keeps working on MySQL; to move it, copy the database settings from
   `backend/.env.example`.
-
-- Development, the tests and CI use MySQL 8.4 instead of 5.7, with the server set to `utf8mb4` and
-  `utf8mb4_unicode_ci`. CI starts MySQL from `compose.yaml`, like development. MySQL 5.7 is no longer tested
-  ([docs/decisions/0024-mysql-8.4.md](docs/decisions/0024-mysql-8.4.md)). The next `task db:start` replaces the
-  running 5.7 container, so the development database is made and seeded again.
+- MySQL, where a site uses it, is tested on 8.4 instead of 5.7, with the server set to `utf8mb4` and
+  `utf8mb4_unicode_ci`. CI starts the databases from `compose.yaml`, like development. MySQL 5.7 is no longer
+  tested ([docs/decisions/0024-mysql-8.4.md](docs/decisions/0024-mysql-8.4.md)). The first time MySQL starts
+  from the new `compose.yaml`, it replaces a running 5.7 container, so that checkout's development database is
+  made and seeded again.
 
 ## [1.41.0] - 2026-11-06
 
@@ -412,7 +417,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - The night dashboard link on the open night's banner.
 
-[Unreleased]: https://github.com/rrgmc/ptsite/compare/v1.41.0...HEAD
+[Unreleased]: https://github.com/rrgmc/ptsite/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/rrgmc/ptsite/compare/v1.41.0...v2.0.0
 [1.41.0]: https://github.com/rrgmc/ptsite/compare/v1.40.0...v1.41.0
 [1.40.0]: https://github.com/rrgmc/ptsite/compare/v1.39.0...v1.40.0
 [1.39.0]: https://github.com/rrgmc/ptsite/compare/v1.38.1...v1.39.0
