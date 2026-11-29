@@ -1,6 +1,6 @@
 # 13. MySQL 5.7 in development, tests and CI
 
-- Status: Proposed
+- Status: Proposed; its MySQL version (5.7) is replaced by [0024](0024-mysql-8.4.md)
 - Date: 2026-10-03
 
 ## Context

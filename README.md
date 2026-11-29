@@ -56,7 +56,7 @@ inicial", then "Instalar". Details: `docs/architecture/frontend.md` ("Installing
 Requirements: PHP 8.3+ with `pdo_mysql`, `gd` and `exif`, Composer, Node.js 24, and Docker for the MySQL server.
 
 ```sh
-# The database: MySQL 5.7 in Docker, on 127.0.0.1:3306
+# The database: MySQL 8.4 in Docker, on 127.0.0.1:3306
 docker compose up --detach --wait
 
 # Backend, with the demo league and three development logins

@@ -25,22 +25,16 @@ jobs:
     name: Backend (Pint, Pest, API spec)
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-26.04
-    # The same MySQL as compose.yaml: the shared host's version, with its data in memory.
-    services:
-      mysql:
-        image: mysql:5.7
-        env:
-          MYSQL_ROOT_PASSWORD: root
-        ports: ['3306:3306']
-        options: >-
-          --tmpfs /var/lib/mysql:rw
-          --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -proot --silent"
-          --health-interval 2s --health-timeout 5s --health-retries 60
     defaults:
       run:
         working-directory: backend
     steps:
       - uses: actions/checkout@v7
+      # MySQL 8.4 from compose.yaml, the server development uses, with its data in memory. Not a service
+      # container: those cannot take the server's options (character set, collation).
+      - name: Start MySQL
+        run: docker compose up --detach --wait mysql
+        working-directory: .
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.3'
@@ -66,21 +60,16 @@ jobs:
     name: Example site (the package and the frontend, built for another site in English)
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-26.04
-    services:
-      mysql:
-        image: mysql:5.7
-        env:
-          MYSQL_ROOT_PASSWORD: root
-        ports: ['3306:3306']
-        options: >-
-          --tmpfs /var/lib/mysql:rw
-          --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -proot --silent"
-          --health-interval 2s --health-timeout 5s --health-retries 60
     defaults:
       run:
         working-directory: examples/site/backend
     steps:
       - uses: actions/checkout@v7
+      # MySQL 8.4 from compose.yaml, the server development uses, with its data in memory. Not a service
+      # container: those cannot take the server's options (character set, collation).
+      - name: Start MySQL
+        run: docker compose up --detach --wait mysql
+        working-directory: .
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.3'
@@ -182,18 +171,13 @@ jobs:
       fail-fast: false
       matrix:
         shard: [1, 2, 3, 4]
-    services:
-      mysql:
-        image: mysql:5.7
-        env:
-          MYSQL_ROOT_PASSWORD: root
-        ports: ['3306:3306']
-        options: >-
-          --tmpfs /var/lib/mysql:rw
-          --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -proot --silent"
-          --health-interval 2s --health-timeout 5s --health-retries 60
     steps:
       - uses: actions/checkout@v7
+      # MySQL 8.4 from compose.yaml, the server development uses, with its data in memory. Not a service
+      # container: those cannot take the server's options (character set, collation).
+      - name: Start MySQL
+        run: docker compose up --detach --wait mysql
+        working-directory: .
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.3'

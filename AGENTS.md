@@ -88,7 +88,7 @@ Do not re-argue a Proposed decision without a new reason. To change one, write a
 - `php artisan migrate:fresh --seed` in `backend/` seeds the demo league (`DemoLeagueSeeder`: invented seasons,
   players and places) and creates the development logins `dev-admin`, `dev-keeper` and `dev-player` (password
   `password`). The default database is `ptsite`, `ptsite_<offset>` in a worktree and `ptsite_test` in the tests.
-- **The database is MySQL 5.7**, the shared host's version, in development and tests too. It runs in Docker
+- **The database is MySQL 8.4** in development, tests and CI (`docs/decisions/0024-mysql-8.4.md`). It runs in Docker
   (`compose.yaml`, project `ptsite`), one server for every checkout, with its data in memory: it is lost when the
   container stops. The same file runs Mailpit, which catches the mail sent in development
   (http://127.0.0.1:8025). `task db:up` starts it and seeds the development database again; `task dev` and the
