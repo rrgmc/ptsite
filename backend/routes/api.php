@@ -20,7 +20,9 @@ use PTSite\App\Http\Controllers\Api\StatisticsController;
 use PTSite\App\Http\Middleware\RequireFeature;
 use PTSite\Domain\Features\Feature;
 
-Route::prefix('v1')->group(function () {
+// Model ids are numbers: anything else is a 404 before it reaches the database. PostgreSQL refuses to compare a
+// bigint id with text such as "standings" and the request would fail with a 500, where MySQL found no row.
+Route::prefix('v1')->whereNumber(['exception', 'holiday', 'night', 'place', 'player', 'rebuy', 'recap', 'season'])->group(function () {
     Route::post('login', [AuthController::class, 'login'])->middleware('throttle:'.config('ptsite.auth.login_attempts_per_minute').',1');
     Route::post('tokens', [AuthController::class, 'createToken'])->middleware('throttle:'.config('ptsite.auth.login_attempts_per_minute').',1');
     // A forgotten password. Each limit has a name, so that it does not share the login's count.
