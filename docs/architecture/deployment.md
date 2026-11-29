@@ -96,7 +96,7 @@ are never reachable from the web.
 | App folder | `~/liga-app`: the whole package and the server's `.env`. The name must end in `-app` (or match `DEPLOY_APP_DIR_PATTERN`) |
 | Document root | `~/public_html`: the contents of `public/`, with a generated `index.php` |
 | PHP | 8.3 or newer, set for the domain with cPanel MultiPHP |
-| Database | MySQL with `utf8mb4`, made in cPanel. The tests run on 8.4; older versions are not tested |
+| Database | MySQL with `utf8mb4`, made in cPanel. The tests run on 8.4; older versions are not tested. A site on a server of its own may use PostgreSQL instead ([postgresql.md](postgresql.md)) |
 
 - `/` redirects to `/app/`. Laravel serves `public/app/index.html` for every `/app/*` URL, so links such as
   `/app/nights/42` work when opened directly; built assets are served as static files.

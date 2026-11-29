@@ -16,8 +16,12 @@ return new class extends Migration
             $table->foreignId('player_id')->constrained()->cascadeOnDelete();
             $table->string('kind', 20); // thumbnail | photo
             $table->string('mime_type', 30);
-            // A photo can be larger than the 64 KB of MySQL's blob.
-            $table->rawColumn('image', 'mediumblob')->nullable(false);
+            // A photo can be larger than the 64 KB of MySQL's blob. PostgreSQL's bytea has no such limit.
+            if (Schema::getConnection()->getDriverName() === 'pgsql') {
+                $table->binary('image');
+            } else {
+                $table->rawColumn('image', 'mediumblob')->nullable(false);
+            }
             $table->timestamps();
             $table->unique(['player_id', 'kind']);
         });

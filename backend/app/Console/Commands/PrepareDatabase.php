@@ -10,7 +10,7 @@ class PrepareDatabase extends Command
 {
     protected $signature = 'ptsite:prepare-database {--seed : Also migrate and seed the database when it has no tables}';
 
-    protected $description = 'Create the development database when the MySQL server does not have it';
+    protected $description = 'Create the development database when the MySQL or PostgreSQL server does not have it';
 
     public function handle(): int
     {

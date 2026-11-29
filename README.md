@@ -54,6 +54,8 @@ inicial", then "Instalar". Details: `docs/architecture/frontend.md` ("Installing
 ## Running it locally
 
 Requirements: PHP 8.3+ with `pdo_mysql`, `gd` and `exif`, Composer, Node.js 24, and Docker for the MySQL server.
+A site may run on PostgreSQL instead; `task test:backend:pgsql` runs the backend tests on it (PHP then needs
+`pdo_pgsql`). See [docs/architecture/postgresql.md](docs/architecture/postgresql.md).
 
 ```sh
 # The database: MySQL 8.4 in Docker, on 127.0.0.1:3306

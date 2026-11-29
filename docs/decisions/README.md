@@ -59,6 +59,7 @@ Each option with the reason it lost.
 | [0022](0022-polling-for-the-night-dashboard.md) | The night dashboard refreshes by asking again every 10 seconds | Proposed |
 | [0023](0023-ten-chart-colors.md) | Ten chart colors, for line charts of ten players | Proposed |
 | [0024](0024-mysql-8.4.md) | MySQL 8.4 in development, tests and CI | Proposed |
+| [0025](0025-postgresql-as-a-second-database.md) | PostgreSQL as a second database, with a copy from MySQL | Proposed |
 
 ## Not yet decided
 

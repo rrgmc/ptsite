@@ -14,7 +14,7 @@ Phone or desktop browser                      Future phone app
             Laravel API at /api/v1 (backend/)
                        │
                        ▼
-           MySQL (8.4 in development, tests and CI)
+           MySQL 8.4 (default) or PostgreSQL 18
 ```
 
 - **frontend/**: a React + TypeScript single-page app, mobile first, installable as a PWA. It talks to the
@@ -23,7 +23,8 @@ Phone or desktop browser                      Future phone app
 - **backend/**: a Laravel 13 app that serves the JSON API and the built SPA from the same domain. See
   [backend-layers.md](backend-layers.md) and [api.md](api.md).
 - **Database**: MySQL. Development, the tests and CI use 8.4 ([0024](../decisions/0024-mysql-8.4.md)), in Docker, see
-  [Development database](#development-database). It has foreign keys and unique constraints.
+  [Development database](#development-database). A site may use PostgreSQL instead, and CI tests both; see
+  [postgresql.md](postgresql.md). It has foreign keys and unique constraints.
   The schema is in `backend/database/migrations`. Tables for imported data keep a `legacy_id` column; a site that
   migrates from an older site imports with its own importer. Development data comes from the demo league
   (`DemoLeagueSeeder`).

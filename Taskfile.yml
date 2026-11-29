@@ -93,7 +93,12 @@ tasks:
   db:stop:
     desc: Stop the MySQL server and Mailpit; every database and message in them is lost
     cmds:
-      - docker compose down
+      - docker compose --profile pgsql down
+
+  db:start:pgsql:
+    desc: Start the PostgreSQL server too (profile pgsql of compose.yaml), for a site on PostgreSQL and its tests
+    cmds:
+      - docker compose --profile pgsql up --detach --wait
 
   # --- Run ---
 
@@ -165,6 +170,18 @@ tasks:
     deps: [db:start]
     cmds:
       # The extra memory is for the output of a failed test with a large response.
+      - php -d memory_limit=1G vendor/bin/pest {{.CLI_ARGS}}
+
+  test:backend:pgsql:
+    desc: 'Run Pest on PostgreSQL instead of MySQL (PHP needs pdo_pgsql). Arguments go after --'
+    dir: backend
+    deps: [db:start:pgsql]
+    env:
+      DB_CONNECTION: pgsql
+      DB_PORT: '{{.PTSITE_PGSQL_PORT | default 5432}}'
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+    cmds:
       - php -d memory_limit=1G vendor/bin/pest {{.CLI_ARGS}}
 
   test:frontend:

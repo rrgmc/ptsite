@@ -94,6 +94,10 @@ Do not re-argue a Proposed decision without a new reason. To change one, write a
   (http://127.0.0.1:8025). `task db:up` starts it and seeds the development database again; `task dev` and the
   test tasks start it themselves. The tests use databases of their own. Details:
   `docs/architecture/overview.md` ("Development database").
+- **A site may use PostgreSQL instead** (`DB_CONNECTION=pgsql`), and CI runs the Pest suite on both. Backend code
+  must work on both: search with `whereLike`, give binary columns `BinaryCast`, and check a change with
+  `task test:backend:pgsql` when it touches queries or migrations. `php artisan ptsite:copy-to-pgsql` moves a
+  site's data from MySQL. Details: `docs/architecture/postgresql.md`.
 
 ## Docs layout
 

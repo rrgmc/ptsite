@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- A site may use PostgreSQL instead of MySQL (`DB_CONNECTION=pgsql`). CI runs the backend tests on both, and
+  `php artisan ptsite:copy-to-pgsql` moves a site's data from MySQL to an empty PostgreSQL database, in one
+  transaction, checking the row counts ([docs/architecture/postgresql.md](docs/architecture/postgresql.md),
+  [docs/decisions/0025-postgresql-as-a-second-database.md](docs/decisions/0025-postgresql-as-a-second-database.md)).
+
 ### Changed
 
 - Development, the tests and CI use MySQL 8.4 instead of 5.7, with the server set to `utf8mb4` and

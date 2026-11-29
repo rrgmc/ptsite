@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Sanctum\Sanctum;
+use PTSite\App\Console\Commands\CopyToPostgres;
 use PTSite\App\Console\Commands\CreateWriterTokenCommand;
 use PTSite\App\Console\Commands\PrepareDatabase;
 use PTSite\App\Console\Commands\VerifyLeague;
@@ -47,7 +48,7 @@ class PTSiteServiceProvider extends ServiceProvider
         $this->loadViewsFrom(self::ROOT.'/resources/views', 'ptsite');
         $this->loadMessages();
         $this->loadRoutes();
-        $this->commands([PrepareDatabase::class, VerifyLeague::class, CreateWriterTokenCommand::class]);
+        $this->commands([PrepareDatabase::class, VerifyLeague::class, CreateWriterTokenCommand::class, CopyToPostgres::class]);
 
         /*
          * The name stored with a login token, in place of the model's class name. "App\Models\User" is the name
@@ -76,7 +77,7 @@ class PTSiteServiceProvider extends ServiceProvider
     private function configureHost(): void
     {
         $connection = config('database.default');
-        if (in_array(config("database.connections.{$connection}.driver"), ['mysql', 'mariadb'], true)) {
+        if (in_array(config("database.connections.{$connection}.driver"), ['mysql', 'mariadb', 'pgsql'], true)) {
             config([
                 "database.connections.{$connection}.database" => config('ptsite.database.name').config('ptsite.database.name_suffix'),
                 "database.connections.{$connection}.prefix" => config('ptsite.database.table_prefix'),

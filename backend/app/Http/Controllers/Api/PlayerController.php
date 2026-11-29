@@ -41,7 +41,8 @@ class PlayerController extends Controller
             ->when($withMemo, fn ($q) => $q->whereNotNull('memo')->where('memo', '<>', ''))
             ->when($request->query('status'), fn ($q, $status) => $q->where('status', $status))
             ->when($request->query('search'), fn ($q, $search) => $q->where(fn ($q) => $q
-                ->where('nickname', 'like', "%{$search}%")->orWhere('name', 'like', "%{$search}%")))
+                // Without regard to case on every database: PostgreSQL's plain "like" heeds it.
+                ->whereLike('nickname', "%{$search}%")->orWhereLike('name', "%{$search}%")))
             ->when($request->query('updated_since'), fn ($q, $since) => $q->where('updated_at', '>', $since))
             ->get();
 

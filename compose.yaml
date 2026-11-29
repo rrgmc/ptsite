@@ -1,7 +1,9 @@
 # The development services. Start them with `task db:up`.
 #
 # MySQL 8.4 is the development and test database. CI starts this same service, so both use one version and one
-# server setup (docs/decisions/0024-mysql-8.4.md). Mailpit catches outgoing mail.
+# server setup (docs/decisions/0024-mysql-8.4.md). PostgreSQL is the second database a site may use
+# (docs/decisions/0025-postgresql-as-a-second-database.md); it starts only with the profile "pgsql"
+# (`task db:start:pgsql`). Mailpit catches outgoing mail.
 #
 # The project name is fixed, so every checkout and git worktree uses this one server. Each of them has its own
 # databases in it (see DB_DATABASE in backend/.env.example).
@@ -27,6 +29,25 @@ services:
     healthcheck:
       # Over TCP: the socket also answers while the image is still setting up, before the real server starts.
       test: ['CMD', 'mysqladmin', 'ping', '-h', '127.0.0.1', '-uroot', '-proot', '--silent']
+      interval: 2s
+      timeout: 5s
+      retries: 60
+    restart: unless-stopped
+
+  # The second database. Started only on request: `docker compose --profile pgsql up --detach --wait`.
+  postgres:
+    image: postgres:18
+    profiles: [pgsql]
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - '127.0.0.1:${PTSITE_PGSQL_PORT:-5432}:5432'
+    tmpfs:
+      # The whole folder: from version 18 the data is in a subfolder named after the version.
+      - /var/lib/postgresql:rw,size=2g
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres']
       interval: 2s
       timeout: 5s
       retries: 60
