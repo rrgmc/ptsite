@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Development, the tests and CI use MySQL 8.4 instead of 5.7, with the server set to `utf8mb4` and
+  `utf8mb4_unicode_ci`. CI starts MySQL from `compose.yaml`, like development. MySQL 5.7 is no longer tested
+  ([docs/decisions/0024-mysql-8.4.md](docs/decisions/0024-mysql-8.4.md)). The next `task db:start` replaces the
+  running 5.7 container, so the development database is made and seeded again.
+
 ## [1.41.0] - 2026-11-06
 
 ### Added

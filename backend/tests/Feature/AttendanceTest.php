@@ -77,7 +77,7 @@ it('gives a player who answers ALL IN again the place of their first ALL IN', fu
 it('keeps the answer time when something else in the answer changes', function () {
     ($this->answer)($this->anaUser, $this->ana, 'all_in', '2025-03-24 10:00');
     Carbon::setTestNow('2025-03-25 10:00');
-    // The database must not set the time by itself (MySQL 5.7 does so on the first timestamp column of a table).
+    // The database must not set the time by itself (MySQL 5.7 did so on the first timestamp column of a table, and a site may still run on it).
     DB::table('night_attendances')->update(['answered_by_user_id' => $this->anaUser->id]);
 
     expect(DB::table('night_attendances')->value('answered_at'))->toBe('2025-03-24 10:00:00');

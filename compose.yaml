@@ -1,6 +1,7 @@
 # The development services. Start them with `task db:up`.
 #
-# MySQL 5.7 is the development and test database, the version on the shared host. Mailpit catches outgoing mail.
+# MySQL 8.4 is the development and test database. CI starts this same service, so both use one version and one
+# server setup (docs/decisions/0024-mysql-8.4.md). Mailpit catches outgoing mail.
 #
 # The project name is fixed, so every checkout and git worktree uses this one server. Each of them has its own
 # databases in it (see DB_DATABASE in backend/.env.example).
@@ -12,8 +13,7 @@ name: ptsite
 
 services:
   mysql:
-    image: mysql:5.7
-    platform: linux/amd64 # there is no arm64 image of 5.7
+    image: mysql:8.4
     command:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci

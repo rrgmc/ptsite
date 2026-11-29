@@ -14,7 +14,7 @@ Phone or desktop browser                      Future phone app
             Laravel API at /api/v1 (backend/)
                        │
                        ▼
-           MySQL 5.7, in production, development and tests
+           MySQL (8.4 in development, tests and CI)
 ```
 
 - **frontend/**: a React + TypeScript single-page app, mobile first, installable as a PWA. It talks to the
@@ -22,7 +22,7 @@ Phone or desktop browser                      Future phone app
   [frontend.md](frontend.md).
 - **backend/**: a Laravel 13 app that serves the JSON API and the built SPA from the same domain. See
   [backend-layers.md](backend-layers.md) and [api.md](api.md).
-- **Database**: MySQL 5.7, the shared host's version. In development and tests it runs in Docker, see
+- **Database**: MySQL. Development, the tests and CI use 8.4 ([0024](../decisions/0024-mysql-8.4.md)), in Docker, see
   [Development database](#development-database). It has foreign keys and unique constraints.
   The schema is in `backend/database/migrations`. Tables for imported data keep a `legacy_id` column; a site that
   migrates from an older site imports with its own importer. Development data comes from the demo league
@@ -49,9 +49,9 @@ resource.
 
 ## Development database
 
-The reasons are in [0013](../decisions/0013-mysql-everywhere.md).
+The reasons are in [0013](../decisions/0013-mysql-everywhere.md) and, for the version, [0024](../decisions/0024-mysql-8.4.md).
 
-- [`compose.yaml`](../../compose.yaml) runs one MySQL 5.7 server in Docker, on `127.0.0.1:3306` (`PTSITE_DB_PORT`), user
+- [`compose.yaml`](../../compose.yaml) runs one MySQL 8.4 server in Docker (CI starts the same service), on `127.0.0.1:3306` (`PTSITE_DB_PORT`), user
   `root`, password `root`. The compose project is named `ptsite`. Every checkout and git worktree uses this same server.
 - **Its data is in memory.** It is fast, and everything is lost when the container stops. `task db:up` starts
   the server and, when the development database is missing, creates it and runs the seed. `task dev` does this
