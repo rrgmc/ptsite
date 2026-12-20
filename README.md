@@ -3,6 +3,8 @@
 PTSite (Poker Tournament Site) is the core of a poker home-game league website: a Laravel API (`backend/`) and
 a React single-page app (`frontend/`). It keeps seasons, game nights, results, standings and statistics.
 
+The project's site, with the docs: https://rrgmc.github.io/ptsite/
+
 A league does not fork this repository. It makes its own small **site repository** that pins this one as a git
 submodule, and that holds the league's name, settings, data and deploy target. See "Core and sites" in
 [AGENTS.md](AGENTS.md).
@@ -39,6 +41,7 @@ each device's settings; the screenshot browser shows them in US format.
 | `examples/site/` | The smallest site built on this repository |
 | `deploy/` | Scripts that build the deploy package and upload it to a cPanel shared host |
 | `docs/` | Decisions, architecture and specs |
+| `pages/` | The project's site on GitHub Pages: a landing page and the docs |
 
 ## Making your own site
 
@@ -107,6 +110,7 @@ them all.
 | `task test`, `task test:e2e` | The unit tests; the end-to-end tests, phone and desktop at once (one file: `task test:e2e -- tests/admin.spec.ts`) |
 | `task api` | Regenerates `frontend/openapi.json` and the API types |
 | `task package`, `task deploy` | Builds the deploy package; uploads it to the site configured in `local/deploy.env` (see [deployment.md](docs/architecture/deployment.md)) |
+| `task pages`, `task pages:serve` | Builds the project's GitHub Pages site, checking the links in `docs/`; also serves it |
 | `task release -- 2.1.0` | Releases a version: tags `master` and pushes the tag, which builds the package and the GitHub release (see [RELEASE.md](RELEASE.md)) |
 | `task deploy:release -- v2.1.0` | Uploads the package of a release to the configured site |
 | `task deploy:release:ftp -- v2.1.0`, `task deploy:ftp:check` | The same over FTP, without the cPanel API token; checks the FTP account, changing nothing |

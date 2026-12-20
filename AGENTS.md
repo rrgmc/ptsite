@@ -107,6 +107,9 @@ Do not re-argue a Proposed decision without a new reason. To change one, write a
 | `docs/architecture/` | How the system is built now | Kept up to date with the code |
 | `docs/specs/` | Plain-language rules of the site, owned by the designer/PM | Kept up to date with the code |
 
+The project's site, https://rrgmc.github.io/ptsite/, shows these files (`pages/`, GitHub Pages). `task pages` builds
+it and fails on a broken link: run it when you change docs. Update `pages/index.html` when what it says changes.
+
 Screenshots of the demo league go in `docs/screens/`. **When a screen changes, regenerate them** with
 `npm run screenshots` in `frontend/` and keep the README in sync.
 
