@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} · PTSite</title>
+<link rel="icon" href="{{base}}/icon.svg">
+<link rel="stylesheet" href="{{base}}/style.css">
+</head>
+<body class="docs">
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="{{base}}/index.html"><span aria-hidden="true">♠</span> PTSite</a>
+<nav aria-label="Site"><a href="{{base}}/docs/index.html">Docs</a><a href="https://github.com/rrgmc/ptsite">GitHub</a></nav>
+</header>
+<div class="shell">
+<details class="menu" open>
+<summary>All pages</summary>
+<nav aria-label="Documentation">{{menu}}</nav>
+</details>
+<script>if (matchMedia('(max-width: 900px)').matches) document.querySelector('.menu').open = false</script>
+<main id="content" class="prose">
+{{html}}
+<p class="source"><a href="{{source}}">See this page on GitHub</a></p>
+</main>
+</div>
+</body>
+</html>

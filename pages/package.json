@@ -1,0 +1,13 @@
+{
+  "name": "ptsite-pages",
+  "private": true,
+  "type": "module",
+  "description": "Builds the project's GitHub Pages site: a landing page and the docs",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "github-slugger": "2.0.0",
+    "marked": "18.3.0"
+  }
+}
