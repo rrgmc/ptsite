@@ -1,0 +1,57 @@
+name: Pages
+
+# Builds the project's site (pages/ and docs/) and puts it on https://rrgmc.github.io/ptsite/.
+# A pull request only builds it, which fails on a broken link in the docs. See docs/architecture/deployment.md,
+# "The project's site (GitHub Pages)".
+on:
+  push:
+    branches: [master]
+    paths: &paths
+      - 'docs/**'
+      - 'pages/**'
+      - 'frontend/src/tokens/tokens.css'
+      - '.github/workflows/pages.yml'
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never cancel a deploy halfway. A newer commit of a pull request does replace the build of the older one.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Build the project's site
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: pages/package-lock.json
+      - run: npm ci && npm run build
+        working-directory: pages
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: pages/dist
+
+  deploy:
+    name: Put it on GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-26.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

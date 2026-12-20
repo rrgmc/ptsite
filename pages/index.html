@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTSite: a website for your home poker league</title>
+<meta name="description" content="An open source website for a home-game poker league: seasons, game nights, attendance, money at the table, results, standings and statistics.">
+<meta property="og:title" content="PTSite">
+<meta property="og:description" content="An open source website for a home-game poker league.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rrgmc.github.io/ptsite/">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html"><span aria-hidden="true">♠</span> PTSite</a>
+<nav aria-label="Site"><a href="docs/index.html">Docs</a><a href="https://github.com/rrgmc/ptsite">GitHub</a></nav>
+</header>
+
+<main id="content">
+<section class="hero">
+<div class="words">
+<h1>A website for your home poker league</h1>
+<p>PTSite keeps the seasons, the game nights, the money on the table and the standings. Players use it on their phones. You run it on ordinary shared hosting.</p>
+<p class="actions"><a class="button" href="docs/new-site.html">Make a site for your league</a><a class="button quiet" href="https://github.com/rrgmc/ptsite">See the code</a></p>
+</div>
+<div class="phones">
+<img src="screens/07-calendar.png" width="1082" height="2202" alt="The season calendar: the nights played in April and May, their winners and the Fridays left out for holidays">
+<img src="screens/01-standings.png" width="1082" height="2202" alt="The standings of a finished season, with the first three of the championship and of the Main Event">
+</div>
+</section>
+
+<section class="band points" aria-labelledby="points-title">
+<div>
+<h2 id="points-title">Points are the pot, shared out</h2>
+<p>Each scoring position takes its percentage of the night's pot, to the cent. Nobody enters points by hand: correct a result and the standings change at once.</p>
+<label for="pot">Tonight's pot: <output id="pot-value" for="pot">300</output></label>
+<input id="pot" type="range" min="100" max="1500" step="5" value="300">
+<p><a href="docs/specs/points-and-standings.html">Read the rules of points and standings</a></p>
+</div>
+<table>
+<caption>An example with the percentages 38, 23, 15, 11, 8 and 5</caption>
+<thead><tr><th scope="col">Place</th><th scope="col">Share</th><th scope="col">Points</th></tr></thead>
+<tbody id="shares">
+<tr data-share="38"><th scope="row">1st</th><td><span style="width:100%">38%</span></td><td>114.00</td></tr>
+<tr data-share="23"><th scope="row">2nd</th><td><span style="width:60.5%">23%</span></td><td>69.00</td></tr>
+<tr data-share="15"><th scope="row">3rd</th><td><span style="width:39.5%">15%</span></td><td>45.00</td></tr>
+<tr data-share="11"><th scope="row">4th</th><td><span style="width:28.9%">11%</span></td><td>33.00</td></tr>
+<tr data-share="8"><th scope="row">5th</th><td><span style="width:21.1%">8%</span></td><td>24.00</td></tr>
+<tr data-share="5"><th scope="row">6th</th><td><span style="width:13.2%">5%</span></td><td>15.00</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="band" aria-labelledby="night-title">
+<h2 id="night-title">One night, from the invitation to the result</h2>
+<ol class="steps">
+<li><img loading="lazy" src="screens/02-attendance.png" width="1082" height="3066" alt="A night's page with the players who are in and the ones who folded"><h3>All in or fold</h3><p>Players say whether they are coming. The night's page lists who is playing.</p></li>
+<li><img loading="lazy" src="screens/03-night-dashboard.png" width="1082" height="2643" alt="The night dashboard with the pot, the amounts paid and the amounts pending"><h3>Money at the table</h3><p>The night dashboard tracks buy-ins and rebuys on a phone, and works out the pot and the payout.</p></li>
+<li><img loading="lazy" src="screens/04-result-form.png" width="1082" height="3709" alt="The form where a night's result is entered"><h3>Enter the result</h3><p>The results keeper finishes the night with the pot and who placed where.</p></li>
+<li><img loading="lazy" src="screens/05-night-finished.png" width="1082" height="3329" alt="A finished night with its result"><h3>See the standings move</h3><p>The result is on the night's page, and its points are in the standings.</p></li>
+</ol>
+<p class="note">The screens show an invented demo league. Its players are named after champions of the World Series of Poker Main Event; the results are not real.</p>
+</section>
+
+<section class="band season" aria-labelledby="season-title">
+<h2 id="season-title">And the whole season around it</h2>
+<dl>
+<div><dt><a href="docs/specs/season-planner.html">Season planner</a></dt><dd>Lists a season's regular nights and leaves out the holidays.</dd></div>
+<div><dt><a href="docs/specs/season-calendar.html">Calendar</a></dt><dd>Every night on month grids, with the days left out and why.</dd></div>
+<div><dt><a href="docs/specs/main-event.html">Main Event</a></dt><dd>The season's final game, with a champion of its own.</dd></div>
+<div><dt><a href="docs/specs/points-and-standings.html">Simulator</a></dt><dd>Try a pot and a finishing order for the next night and see who moves.</dd></div>
+<div><dt><a href="docs/specs/statistics.html">Statistics</a></dt><dd>Top ten lists and charts, for one season or for all of them.</dd></div>
+<div><dt><a href="docs/specs/players.html">Players' pages</a></dt><dd>A profile, a memo and the numbers of each player.</dd></div>
+<div><dt><a href="docs/specs/season-recaps.html">Recaps</a></dt><dd>A short text after a night: who won, who climbed and who fell.</dd></div>
+<div><dt><a href="docs/specs/accounts-and-roles.html">Accounts and roles</a></dt><dd>Players, results keepers and admins, with a log of admin changes.</dd></div>
+</dl>
+</section>
+
+<section class="band own" aria-labelledby="own-title">
+<div>
+<h2 id="own-title">Your league, your site</h2>
+<p>You don't fork PTSite. Your league gets a small repository that pins this one as a git submodule and keeps its own name, logo, color, money and time zone in one file. Turn off the parts your league doesn't use.</p>
+<p>It comes in Brazilian Portuguese and English.</p>
+<p>A coding assistant can do the setup with you: open this repository in one and ask it to "create a new site".</p>
+<p class="actions"><a class="button" href="docs/new-site.html">Follow the steps</a><a class="button quiet" href="https://github.com/rrgmc/ptsite/tree/master/examples/site">See the example site</a></p>
+</div>
+<figure>
+<figcaption><code>site/site.json</code></figcaption>
+<pre tabindex="0"><code>{
+  "name": "Example Club",
+  "logo": "♣",
+  "locale": "en-US",
+  "currency": "USD",
+  "timeZone": "America/New_York",
+  "brandColor": "#1e3a8a",
+  "features": {
+    "mainEvent": true,
+    "nightDashboard": true,
+    "seasonRecaps": false
+  }
+}</code></pre>
+</figure>
+</section>
+
+<section class="band built" aria-labelledby="built-title">
+<h2 id="built-title">What it is built with</h2>
+<dl>
+<div><dt>Backend</dt><dd>A Laravel API in PHP 8.3 or newer. Every feature of the website has an endpoint.</dd></div>
+<div><dt>Website</dt><dd>A React and TypeScript app, designed for a phone first. It installs from the browser.</dd></div>
+<div><dt>Database</dt><dd>PostgreSQL by default, or MySQL 8.4.</dd></div>
+<div><dt>Hosting</dt><dd>Shared hosting is enough. The scripts upload to a cPanel account.</dd></div>
+</dl>
+<p><a href="docs/architecture/overview.html">Read how it is built</a></p>
+</section>
+</main>
+
+<footer class="foot">
+<p><a class="brand" href="index.html"><span aria-hidden="true">♠</span> PTSite</a> Poker Tournament Site</p>
+<nav aria-label="Footer"><a href="docs/index.html">Docs</a><a href="https://github.com/rrgmc/ptsite/releases">Releases</a><a href="https://github.com/rrgmc/ptsite/blob/master/LICENSE">License</a></nav>
+</footer>
+<script>
+{
+  const pot = document.getElementById('pot')
+  const points = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2 })
+  const draw = () => {
+    document.getElementById('pot-value').textContent = Number(pot.value).toLocaleString('en-US')
+    for (const row of document.querySelectorAll('#shares tr')) {
+      row.lastElementChild.textContent = points.format((pot.value * row.dataset.share) / 100)
+    }
+  }
+  pot.addEventListener('input', draw)
+  draw()
+}
+</script>
+</body>
+</html>

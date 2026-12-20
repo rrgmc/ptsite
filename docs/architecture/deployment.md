@@ -15,7 +15,7 @@ The tests of one pull request take about 4 minutes, in nine jobs and one that su
 | When | What runs |
 |---|---|
 | A pull request | The tests: backend, frontend, Storybook in two jobs, end to end in four jobs |
-| A push to `master`, which is a merged pull request | Nothing. The pull request already ran the tests |
+| A push to `master`, which is a merged pull request | No test: the pull request already ran them. A change to the docs updates the project's site, see [below](#the-projects-site-github-pages) |
 | Started by hand (`gh workflow run ci.yml`, or "Run workflow" on GitHub) | The `package` job only |
 | A version tag (`vX.Y.Z`) is pushed | [`release.yml`](../../.github/workflows/release.yml), about 3 minutes. See "Releases" |
 | "Run workflow" on the Release workflow, with a version | [`release.yml`](../../.github/workflows/release.yml), which makes the tag first. See "Releases" |
@@ -49,6 +49,19 @@ your machine. When started by hand, it:
    artifact `ptsite-deploy-<commit>`.
 
 The artifact is kept for 3 days.
+
+## The project's site (GitHub Pages)
+
+https://rrgmc.github.io/ptsite/ presents PTSite and shows the docs. It is not a league's site and has no backend.
+
+- [`pages/`](../../pages/) holds it: the landing page, the style and `build.mjs`, which turns every Markdown file
+  of `docs/` into a page. The colors come from the app's `tokens.css` and the screenshots from `docs/screens/`.
+- **A link in a doc works on GitHub and on the site.** A link to a file outside `docs/` leads to GitHub. The build
+  fails on a link to a file or a heading that does not exist, and on a Markdown file missing from the menu.
+- [`pages.yml`](../../.github/workflows/pages.yml) builds it on a pull request that changes `docs/`, `pages/` or
+  the tokens, and puts it online after the merge. The check is not required for the merge. To publish again by
+  hand: `gh workflow run pages.yml`.
+- `task pages` builds it into `pages/dist`, and `task pages:serve` also shows it.
 
 ## Releases
 

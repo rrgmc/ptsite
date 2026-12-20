@@ -16,6 +16,7 @@ vars:
   BACKEND_PORT: '{{add 8000 (.PORT_OFFSET | default 0)}}'
   VITE_PORT: '{{add 5173 (.PORT_OFFSET | default 0)}}'
   STORYBOOK_PORT: '{{add 6006 (.PORT_OFFSET | default 0)}}'
+  PAGES_PORT: '{{add 8090 (.PORT_OFFSET | default 0)}}'
   # The database backend/.env uses: pgsql (the default) or mysql. `db:start` starts MySQL only for mysql.
   BACKEND_DB:
     sh: |
@@ -251,6 +252,19 @@ tasks:
     dir: frontend
     cmds:
       - npm run icons
+
+  pages:
+    desc: Build the project's site (GitHub Pages) into pages/dist; fails on a broken link in docs/
+    dir: pages
+    cmds:
+      - npm ci
+      - npm run build
+
+  pages:serve:
+    desc: Build the project's site and serve it on 127.0.0.1 (port 8090 plus the worktree's offset)
+    deps: [pages]
+    cmds:
+      - php -S 127.0.0.1:{{.PAGES_PORT}} -t pages/dist
 
   # --- Releases (RELEASE.md) ---
 
