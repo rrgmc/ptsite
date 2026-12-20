@@ -1,5 +1,5 @@
 # personal-rules record: what this repository uses from the personal-rules plugin.
-version: 0.5.1
+version: 0.16.0
 stage: established
 language: none
 features: [ci, release]
